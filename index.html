@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DjMakuin Mix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(120deg, #1a0033, #2b0a5f, #000);
+    background-size: 300% 300%;
+    animation: gradientMove 12s ease infinite;
+    color:white;
+    font-family: Arial, sans-serif;
+    text-align:center;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+h1{
+    margin-top:25px;
+    font-size:2.4em;
+    letter-spacing:2px;
+}
+
+.subtitulo{
+    margin:15px 0 25px;
+    font-size:1.1em;
+    color:#ff9cff;
+    font-weight:bold;
+}
+
+.dj-img{
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:20px auto 5px;
+    box-shadow:0 0 35px #9b4dff;
+}
+
+.botones{
+    max-width:380px;
+    margin:0 auto 30px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+button{
+    padding:16px;
+    font-size:1.05em;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#7b2cff,#ff3cac);
+    color:white;
+    font-weight:bold;
+}
+
+.redes{
+    margin:30px 0 10px;
+    font-size:0.95em;
+}
+
+.redes a{
+    color:#ff9cff;
+    text-decoration:none;
+    display:block;
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>DjMakuin Mix</h1>
+
+<img src="dj.jpeg" class="dj-img">
+
+<div class="subtitulo">
+El DJ más chingón de México 🇲🇽🔥
+</div>
+
+<div class="botones">
+    <button onclick="playTrack('track1.mp3')">
+        LIVE SET "LO RICO DE LA GUARACHA"
+    </button>
+
+    <button onclick="playTrack('track2.mp3')">
+        MINI SET 🐶 (GUARACHA) 🐶
+    </button>
+
+    <button onclick="playTrack('track3.mp3')">
+        SET PARTE 2 🪅🐶 "CACHETES HDP" 🐶🪅
+    </button>
+</div>
+
+<div class="redes">
+    <a href="https://instagram.com/djmakuin_mix" target="_blank">Instagram</a>
+    <a href="https://tiktok.com/@makuin_mixdj" target="_blank">TikTok</a>
+    <a href="https://youtube.com/@Djmakuin_mix" target="_blank">YouTube</a>
+    <a href="https://www.facebook.com/share/17qsh1pKf2/?mibextid=wwXIfr" target="_blank">Facebook</a>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+
+function playTrack(track){
+    audio.src = track;
+    audio.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
